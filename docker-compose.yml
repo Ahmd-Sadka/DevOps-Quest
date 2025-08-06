@@ -1,0 +1,165 @@
+version: '3.8'
+
+services:
+  # Gateway Service
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    networks:
+      - devops-network
+
+  # Core Services
+  game-engine:
+    build: ./services/game-engine
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    networks:
+      - devops-network
+
+  challenge-service:
+    build: ./services/challenge-service
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+    networks:
+      - devops-network
+
+  player-service:
+    build: ./services/player-service
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - devops-network
+
+  team-service:
+    build: ./services/team-service
+    ports:
+      - "3004:3004"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - devops-network
+
+  leaderboard-service:
+    build: ./services/leaderboard-service
+    ports:
+      - "3005:3005"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - devops-network
+
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "3006:3006"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+      - rabbitmq
+    networks:
+      - devops-network
+
+  analytics-service:
+    build: ./services/analytics-service
+    ports:
+      - "3007:3007"
+    environment:
+      - NODE_ENV=development
+      - POSTGRES_URL=postgresql://postgres:password@postgres:5432/devopsquest
+    depends_on:
+      - postgres
+    networks:
+      - devops-network
+
+  # Infrastructure
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: devopsquest
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - devops-network
+
+  redis:
+    image: redis:6-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - devops-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: password
+    networks:
+      - devops-network
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+    networks:
+      - devops-network
+
+volumes:
+  postgres_data:
+
+networks:
+  devops-network:
+    driver: bridge

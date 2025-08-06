@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 DevOps Quest - The Ultimate DevOps Adventure Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-container">
+                <h1 class="game-title">🐉 DevOps Quest</h1>
+                <div class="loading-animation">
+                    <div class="dragon"></div>
+                    <div class="loading-text">Loading your adventure...</div>
+                </div>
+                <button class="start-btn" onclick="startGame()">🚀 Start Quest</button>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen">
+            <div class="menu-container">
+                <h1>🎮 DevOps Quest</h1>
+                <p class="tagline">Where DevOps meets epic adventures!</p>
+                
+                <div class="menu-options">
+                    <button class="menu-btn" onclick="showCharacterSelect()">
+                        🧙‍♂️ New Adventure
+                    </button>
+                    <button class="menu-btn" onclick="showLeaderboard()">
+                        🏆 Leaderboard
+                    </button>
+                    <button class="menu-btn" onclick="showSettings()">
+                        ⚙️ Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Selection -->
+        <div id="character-select" class="screen">
+            <div class="character-container">
+                <h2>Choose Your DevOps Hero</h2>
+                <div class="characters">
+                    <div class="character-card" data-character="engineer">
+                        <div class="character-avatar">👨‍💻</div>
+                        <h3>DevOps Engineer</h3>
+                        <p>Master of CI/CD pipelines and container orchestration</p>
+                        <button onclick="selectCharacter('engineer')">Select</button>
+                    </div>
+                    <div class="character-card" data-character="wizard">
+                        <div class="character-avatar">🧙‍♂️</div>
+                        <h3>SRE Wizard</h3>
+                        <p>Guardian of system reliability and performance</p>
+                        <button onclick="selectCharacter('wizard')">Select</button>
+                    </div>
+                    <div class="character-card" data-character="sorcerer">
+                        <div class="character-avatar">🧝‍♂️</div>
+                        <h3>Cloud Sorcerer</h3>
+                        <p>Master of cloud infrastructure and scaling</p>
+                        <button onclick="selectCharacter('sorcerer')">Select</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Dashboard -->
+        <div id="game-dashboard" class="screen">
+            <div class="dashboard-container">
+                <header class="dashboard-header">
+                    <h1>🗺️ Quest Dashboard</h1>
+                    <div class="player-info">
+                        <span id="player-name">Player</span>
+                        <span id="player-level">Level 1</span>
+                        <span id="player-xp">XP: 0</span>
+                    </div>
+                </header>
+
+                <div class="dashboard-content">
+                    <div class="story-section">
+                        <h2>📖 Current Story</h2>
+                        <div id="story-content" class="story-card">
+                            <h3>The Great Deployment Disaster</h3>
+                            <p>A dragon (production bug) is terrorizing the village (production environment)...</p>
+                        </div>
+                    </div>
+
+                    <div class="quests-section">
+                        <h2>⚔️ Active Quests</h2>
+                        <div id="active-quests" class="quests-list">
+                            <!-- Quests will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-section">
+                        <h2>🏆 Leaderboard</h2>
+                        <div id="leaderboard" class="leaderboard-list">
+                            <!-- Leaderboard will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sound Controls -->
+        <div class="sound-controls">
+            <button id="mute-btn" onclick="toggleMute()">🔊</button>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" onchange="setVolume(this.value)">
+        </div>
+
+        <!-- Achievement Notifications -->
+        <div id="achievement-popup" class="achievement-popup">
+            <div class="achievement-content">
+                <h3>🏆 Achievement Unlocked!</h3>
+                <p id="achievement-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="background-music" loop>
+        <source src="sounds/background-music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="quest-complete-sound">
+        <source src="sounds/quest-complete.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="achievement-sound">
+        <source src="sounds/achievement.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound">
+        <source src="sounds/click.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="dragon-roar">
+        <source src="sounds/dragon-roar.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Master Quest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/services/story-service/public/js/challenge-handler.js"></script>
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        .terminal {
+            font-family: monospace;
+            background-color: #1e1e1e;
+            color: #f8f8f2;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-gray-900 text-white py-6 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0544bff0-4372-4334-a5a3-6d1475a5d64d.png" alt="DevOps Master Quest logo featuring a rocket ship with gears and cloud icons incorporated into the design" class="mr-3 rounded-lg">
+                    DevOps Master Quest
+                </h1>
+                <div id="user-section" class="flex items-center space-x-4">
+                    <button id="login-btn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">Login</button>
+                    <button id="signup-btn" class="border border-blue-600 text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-lg transition">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 -z-10"></div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <section id="hero" class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 text-gray-800">Level Up Your DevOps Skills Through Challenges</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                Master infrastructure, automation, and deployment concepts through gamified learning.
+                Play solo or team up to solve real-world DevOps scenarios.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="start-solo" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold text-lg transition pulse-animation">
+                    Start Solo Quest <i class="fas fa-user ml-2"></i>
+                </button>
+                <button id="start-team" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold text-lg transition">
+                    Form a Team <i class="fas fa-users ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="features" class="mb-16">
+            <h3 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Game Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-blue-600 mb-4 text-4xl">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Real-world Scenarios</h4>
+                    <p class="text-gray-600">
+                        Solve actual DevOps challenges you'll encounter in production environments, from CI/CD failures to security breaches.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-purple-600 mb-4 text-4xl">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Leaderboards & Achievements</h4>
+                    <p class="text-gray-600">
+                        Compete against others and unlock badges for completing challenges with special conditions.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+                    <div class="text-yellow-600 mb-4 text-4xl">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Multiplayer Mode</h4>
+                    <p class="text-gray-600">
+                        Team up with colleagues to solve complex challenges that require collaboration across different DevOps roles.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges" class="mb-16">
+            <h3 class="text-2xl font-bold mb-6 text-gray-800 border-b pb-2">Challenge Categories</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Challenge cards will go here -->
+                <div class="challenge-card bg-white rounded-lg shadow-md overflow-hidden transition cursor-pointer">
+                    <div class="h-48 bg-gradient-to-r from-green-500 to-blue-500 relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5442e733-7ca0-4bef-a15f-3576fe0dd9cb.png" alt="Illustration of cloud infrastructure with servers and networking components interconnected by lines and arrows" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-yellow-500 text-white px-2 py-1 rounded text-xs font-bold">Beginner</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg mb-2">Infrastructure as Code</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Provision and manage your infrastructure using Terraform, CloudFormation, and other IaC tools.
+                        </p>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-500">5 Challenges</span>
+                            <span class="text-blue-600 font-bold">Play →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card bg-white rounded-lg shadow-md overflow-hidden transition cursor-pointer">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500 relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f8e4406-c481-46fb-a939-817783f0e831.png" alt="Pipeline visualization showing code commits triggering build, test, and deploy stages with success/failure indicators" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">Intermediate</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg mb-2">CI/CD Pipelines</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Design, implement, and troubleshoot continuous integration and delivery workflows.
+                        </p>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-500">7 Challenges</span>
+                            <span class="text-blue-600 font-bold">Play →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card bg-white rounded-lg shadow-md overflow-hidden transition cursor-pointer">
+                    <div class="h-48 bg-gradient-to-r from-red-500 to-orange-500 relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9fda0b29-e227-4408-9f97-6084011f7930.png" alt="Dashboard with multiple monitoring charts and alert indicators showing system metrics and error rates" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">Advanced</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg mb-2">Monitoring & Observability</h4>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Set up monitoring dashboards, alerts, and troubleshoot production issues.
+                        </p>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-gray-500">6 Challenges</span>
+                            <span class="text-blue-600 font-bold">Play →</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo-challenge" class="mb-16 bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="p-6">
+                <h3 id="challenge-title" class="text-2xl font-bold mb-4 text-gray-800">Try a Demo Challenge</h3>
+                <p id="challenge-description" class="text-gray-600 mb-4">
+                    Select a challenge below to begin your DevOps adventure!
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="challenge-option bg-white p-4 rounded-lg border-2 border-blue-500 cursor-pointer hover:bg-blue-50"
+                         onclick="challengeHandler.initializeChallenge('pipeline-debug-101')">
+                        <h4 class="font-bold text-lg mb-2 text-blue-600">The Midnight Deployment Crisis</h4>
+                        <p class="text-gray-600 text-sm">
+                            Debug and fix a failing CI pipeline during a critical deployment window.
+                        </p>
+                        <span class="inline-block mt-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded">Beginner</span>
+                    </div>
+                    
+                    <div class="challenge-option bg-white p-4 rounded-lg border-2 border-purple-500 cursor-pointer hover:bg-purple-50"
+                         onclick="challengeHandler.initializeChallenge('linux-troubleshoot-201')">
+                        <h4 class="font-bold text-lg mb-2 text-purple-600">The Mysterious System Slowdown</h4>
+                        <p class="text-gray-600 text-sm">
+                            Investigate and resolve performance issues on a Linux production server.
+                        </p>
+                        <span class="inline-block mt-2 bg-green-500 text-white text-xs px-2 py-1 rounded">Intermediate</span>
+                    </div>
+                </div>
+
+                <div id="challenge-workspace" class="bg-gray-900 rounded-lg p-4">
+                    <!-- Challenge content will be dynamically inserted here -->
+                    <div class="text-center text-gray-400 py-8">
+                        Select a challenge above to begin!
+                    </div>
+                </div>
+            </div>
